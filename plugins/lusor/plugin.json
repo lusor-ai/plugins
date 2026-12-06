@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lusor",
-  "version": "1.0.0",
-  "description": "Put AI agents to work on your own iPhone or Android phone. Run a task in plain language and get the result, answer the agent's questions, read the screen, tap, type and swipe, install free apps from the App Store or Google Play, and connect a new phone. Sign in with your Lusor account.",
+  "version": "1.1.0",
+  "description": "Put AI agents to work on your own iPhone or Android phone. Run tasks in plain language, read app data with scrape, map, crawl and interact, see the screen, tap, type and swipe, and connect a new phone. Sign in with your Lusor account.",
   "author": {
     "name": "Lusor",
     "email": "hello@lusor.ai",
@@ -15,7 +15,9 @@
     "lusor",
     "lusor phone",
     "lusor mcp",
-    "lusor agent"
+    "lusor agent",
+    "mobile scrape",
+    "app crawl"
   ],
   "extensions": {
     "com.nousresearch.hermes": {

@@ -5,14 +5,14 @@
     "email": "hello@lusor.ai"
   },
   "metadata": {
-    "description": "Lusor plugins: AI agents that use real phone apps.",
-    "version": "1.0.0"
+    "description": "Lusor plugins: AI agents and app data on real phones.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "lusor",
       "source": "./plugins/lusor",
-      "description": "AI agents that use real phone apps on your own iPhone or Android."
+      "description": "AI agents and app data (scrape, map, crawl, interact) on your own iPhone or Android."
     }
   ]
 }

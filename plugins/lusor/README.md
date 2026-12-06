@@ -6,17 +6,23 @@ Ask in plain language, for example *"List my Lusor phones"* or *"On my phone, op
 
 ## What your agent can do
 
+Every tool name starts with `lusor_`.
+
 | Tool | What it does |
 | --- | --- |
-| `list_phones`, `get_phone` | See your phones, whether each is online, and whether it is busy |
-| `connect_phone` | Show the steps to connect your own iPhone or Android, and report when it is connected |
-| `run_task`, `get_task`, `list_tasks` | Start an AI agent on a phone with a prompt, follow it, and read the result. To install a free app from the App Store or Google Play, ask for it in a task |
-| `reply_to_task`, `stop_task` | Answer the agent's question, or stop a task |
-| `get_screenshot`, `get_screen_state` | See the screen and its elements |
-| `phone_action` | Tap, type, swipe, press a button or open an app |
-| `report_issue` | Report a bug or suggest a feature as a public issue in [lusor-ai/lusor](https://github.com/lusor-ai/lusor), or report an account problem as a private support ticket. Emails, phone numbers and codes are removed, and you see the exact text before anything is sent |
+| `lusor_agent`, `lusor_agent_status` | Start an AI agent on a phone with a prompt, follow it, list recent runs, and read the result. To install a free app from the App Store or Google Play, ask for it in a task |
+| `lusor_agent_reply`, `lusor_stop` | Answer the agent's question, or stop a running agent, crawl or scrape |
+| `lusor_scrape` | Read one `app://` screen as Markdown, structured JSON or a screenshot |
+| `lusor_map` | List the `app://` screens Lusor already knows for an app, without opening it |
+| `lusor_crawl`, `lusor_check_crawl_status` | Walk an app's tabs and rows, return every page as Markdown, and poll progress or skipped rows |
+| `lusor_interact`, `lusor_interact_stop` | Open an `app://` screen or continue an open session with a prompt or script, then close it |
+| `lusor_list_phones`, `lusor_get_phone` | See your phones, whether each is online, and whether it is busy |
+| `lusor_connect_phone` | Show the steps to connect your own iPhone or Android, and report when it is connected |
+| `lusor_screenshot`, `lusor_screen_state` | See the screen and its elements |
+| `lusor_phone_action` | Tap, type, swipe, press a button or open an app |
+| `lusor_report_issue` | Report a bug or suggest a feature as a public issue in [lusor-ai/lusor](https://github.com/lusor-ai/lusor), or report an account problem as a private support ticket. Emails, phone numbers and codes are removed, and you see the exact text before anything is sent |
 
-That is the whole set when you sign in. With an API key instead, the agent also gets tools for Lusor Phones in the cloud (`add_phone`, `remove_phone`, `wipe_phone`, and catalog installs with `install_app` and `list_app_installs`), and two advanced tools, `search` and `execute`, that reach any Lusor API operation.
+That is the full 17-tool set when you sign in. With an API key instead, the agent also gets tools for Lusor Phones in the cloud (`lusor_add_phone`, `lusor_remove_phone`, `lusor_wipe_phone`, and catalog installs with `lusor_install_app` and `lusor_list_app_installs`), plus two advanced tools, `lusor_api_ref` and `lusor_api_call`, that inspect and call any Lusor API operation (24 tools total).
 
 ## Install
 
@@ -53,15 +59,9 @@ Apps that let you set request headers can send `Authorization: Bearer lusor_...`
 - The plugin contains configuration only: no code, scripts or hooks.
 - It connects to one endpoint, `https://mcp.lusor.ai/mcp` (Streamable HTTP, OAuth 2.1 with dynamic client registration and PKCE). Sign-in runs on `https://mcp.lusor.ai`.
 - Every tool call runs as the signed-in user, in their workspace. Tool results, including screenshots and screen text, enter your session and so reach your model provider.
-- **Costs and changes.** `run_task` and `install_app` use credits. Installs are free apps only, and the agent stops and asks if a store wants a password, payment or verification. Hermes is set to ask before every tool that changes something.
+- **Costs and changes.** `lusor_agent`, `lusor_scrape`, `lusor_map`, `lusor_crawl`, and `lusor_interact` use credits. App store installs via `lusor_agent` are free apps only, and the agent stops and asks if a store wants a password, payment or verification. Hermes is set to ask before every tool that changes something.
 
 ## Links
 
 - [Documentation](https://docs.lusor.ai/connect)
-- [Privacy Policy](https://lusor.ai/privacy)
-- [Terms of Service](https://lusor.ai/terms)
-- Support: [support@lusor.ai](mailto:support@lusor.ai)
-
-## License
-
-[MIT](../../LICENSE)
+- [App data API](https://docs.lusor.ai/app-data/crawl)
