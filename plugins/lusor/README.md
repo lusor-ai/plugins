@@ -24,10 +24,19 @@ Every tool name starts with `lusor_`.
 
 That is the full 17-tool set when you sign in. With an API key instead, the agent also gets tools for Lusor Phones in the cloud (`lusor_add_phone`, `lusor_remove_phone`, `lusor_wipe_phone`, and catalog installs with `lusor_install_app` and `lusor_list_app_installs`), plus two advanced tools, `lusor_api_ref` and `lusor_api_call`, that inspect and call any Lusor API operation (24 tools total).
 
+## Claude commands and skills
+
+When installed as a Claude Plugin (Claude web, Desktop, Cowork, or Claude Code), the plugin also includes:
+
+- **Commands:** `/lusor:setup`, `/lusor:agent`, `/lusor:scrape`, `/lusor:map`, `/lusor:crawl`, `/lusor:interact`.
+- **Skills:** `lusor` (core tool router), `phone-app-data` (scrape, map, safe filtered crawl, interact), `phone-tasks` (autonomous phone agent runs), and `phone-setup` (iPhone and Android pairing).
+
 ## Install
 
 | App | How |
 | --- | --- |
+| Claude (web, Desktop, Cowork) | Open **Customize → Plugins → Add → Upload plugin** (with the release ZIP), or install **Lusor** from the directory once published, then sign in from the plugin's **Connectors** tab. |
+| Claude Code | Run `/plugin marketplace add lusor-ai/plugins`, then `/plugin install lusor@lusor`, then `/lusor:setup`. |
 | Cursor | Install **Lusor** from the Cursor Marketplace, or follow [Cursor setup](https://docs.lusor.ai/connect/cursor). |
 | Grok Build | Run `/plugin`, search for **Lusor** and install. |
 | Factory Droid | `droid plugin marketplace add lusor-ai/plugins`, then `droid plugin install lusor@plugins`. |
@@ -56,7 +65,7 @@ Apps that let you set request headers can send `Authorization: Bearer lusor_...`
 
 ## Network and data
 
-- The plugin contains configuration only: no code, scripts or hooks.
+- The plugin contains configuration, command prompts, and skill instructions only: no executable code or hooks.
 - It connects to one endpoint, `https://mcp.lusor.ai/mcp` (Streamable HTTP, OAuth 2.1 with dynamic client registration and PKCE). Sign-in runs on `https://mcp.lusor.ai`.
 - Every tool call runs as the signed-in user, in their workspace. Tool results, including screenshots and screen text, enter your session and so reach your model provider.
 - **Costs and changes.** `lusor_agent`, `lusor_scrape`, `lusor_map`, `lusor_crawl`, and `lusor_interact` use credits. App store installs via `lusor_agent` are free apps only, and the agent stops and asks if a store wants a password, payment or verification. Hermes is set to ask before every tool that changes something.
