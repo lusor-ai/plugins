@@ -1,6 +1,6 @@
 # Lusor Claude Plugin (Mobile App QA)
 
-Official Claude Plugin Directory bundle for Lusor. Connects Claude via OAuth to Lusor's 9-tool Claude MCP endpoint (`https://mcp.lusor.ai/claude`) so developers can inspect and test their own iOS and Android apps on dedicated cloud test phones provisioned in their Lusor workspace.
+Claude Plugin Directory bundle for Lusor. Connects Claude via OAuth to Lusor's 9-tool Claude MCP endpoint (`https://mcp.lusor.ai/claude`) so developers can inspect and test their own iOS and Android apps on dedicated cloud test phones provisioned in their Lusor workspace.
 
 ## Tools exposed by `https://mcp.lusor.ai/claude`
 
@@ -13,7 +13,7 @@ Official Claude Plugin Directory bundle for Lusor. Connects Claude via OAuth to 
 - Claude only accesses cloud test phones inside the Lusor workspace you authorize via OAuth, and every device call targets the specific `phone_id` you select.
 - Read-only inspection tools are annotated as read-only; `lusor_phone_action` is annotated as a write action and never runs without a targeted `phone_id`.
 - When a mobile app view does not expose a native accessibility tree, `lusor_screen_state` may use Lusor, Inc.'s hosted AI vision service to identify visible UI elements and text from the screenshot on your cloud test phone.
-- This endpoint never modifies workspace billing, executes purchases, or pairs personal phones.
+- This endpoint never modifies Lusor workspace billing or pairs personal phones. UI actions sent via `lusor_phone_action` can trigger real in-app effects, so test checkout or payment flows only with sandbox accounts.
 
 ## Setup
 
